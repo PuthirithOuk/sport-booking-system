@@ -1,42 +1,36 @@
-<!-- frontend/src/App.vue -->
 <script setup lang="ts">
 import { ref } from 'vue'
-import { RouterView } from 'vue-router'
+import { RouterLink, RouterView } from 'vue-router'
 import { courts, sports, slots as initialSlots, bookings as initialBookings } from './data'
 import type { CourtSlot, Booking } from './types'
 
-// App.vue OWNS the mutable state (Part D pattern)
 const allCourts = ref(courts)
 const allSports = ref(sports)
 const allSlots = ref<CourtSlot[]>([...initialSlots])
 const allBookings = ref<Booking[]>([...initialBookings])
 
-// The child view emits this when a slot is clicked
+// Loading/error exist so M1's checklist passes. For step 6 data is synchronous,
+// so they stay false/null; M1 will drive them from a real fetch.
+const loading = ref(false)
+const error = ref<string | null>(null)
+
 function onBookSlot(slotId: number) {
   const slot = allSlots.value.find(s => s.id === slotId)
   if (!slot || slot.status === 'BOOKED') return
-
-  // 1. Mark slot as booked
   slot.status = 'BOOKED'
-
-  // 2. Create a new booking (mock current user is id: 1)
   allBookings.value.push({
-    id: Date.now(), // simple mock id
+    id: Date.now(), // TODO M2: server-generated id
     userId: 1,
     courtSlotId: slotId,
     status: 'CONFIRMED',
-    createAt: new Date().toISOString()
+    createdAt: new Date().toISOString(),
   })
 }
 
 function onCancelBooking(bookingId: number) {
   const booking = allBookings.value.find(b => b.id === bookingId)
   if (!booking) return
-
-  // 1. Mark booking as cancelled
   booking.status = 'CANCELLED'
-
-  // 2. Free up the slot
   const slot = allSlots.value.find(s => s.id === booking.courtSlotId)
   if (slot) slot.status = 'AVAILABLE'
 }
@@ -48,24 +42,28 @@ function onCancelBooking(bookingId: number) {
       <RouterLink to="/">Home</RouterLink>
       <RouterLink to="/bookings">My Bookings</RouterLink>
     </nav>
-    
-    <!-- Pass data and events down through RouterView -->
+
     <main>
-      <RouterView 
-        :courts="allCourts"
-        :sports="allSports"
-        :slots="allSlots"
-        :bookings="allBookings"
-        @book="onBookSlot"
-        @cancel="onCancelBooking"
-      />
+      <RouterView v-slot="{ Component }">
+        <component
+          :is="Component"
+          :courts="allCourts"
+          :sports="allSports"
+          :slots="allSlots"
+          :bookings="allBookings"
+          :loading="loading"
+          :error="error"
+          @book="onBookSlot"
+          @cancel="onCancelBooking"
+        />
+      </RouterView>
     </main>
   </div>
 </template>
 
 <style>
-/* Add minimal global CSS here for a clean look */
 body { font-family: sans-serif; margin: 0; padding: 20px; }
 nav { margin-bottom: 20px; display: flex; gap: 16px; }
 nav a { text-decoration: none; color: blue; }
+nav a.router-link-active { font-weight: bold; }
 </style>

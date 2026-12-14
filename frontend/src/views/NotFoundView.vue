@@ -1,7 +1,10 @@
 <template>
-  <div style="text-align: center; margin-top: 50px;">
-    <h1>404 - Page Not Found</h1>
-    <p>The page you are looking for doesn't exist.</p>
-    <RouterLink to="/">Go back home</RouterLink>
+  <div>
+    <h1>404 — Page not found</h1>
+    <RouterLink to="/">Back to Home</RouterLink>
   </div>
 </template>
+
+<script setup lang="ts">
+import { RouterLink } from 'vue-router'
+</script>

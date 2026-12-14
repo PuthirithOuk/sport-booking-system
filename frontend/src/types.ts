@@ -40,6 +40,5 @@ export interface Booking {
     userId: number 
     courtSlotId: number
     status: BookingStatus
-    createAt: string
+    createdAt: string
 }
-

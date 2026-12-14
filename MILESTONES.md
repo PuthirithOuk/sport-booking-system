@@ -1,9 +1,9 @@
-## M1 Frontend prototype
+## M1 — Frontend prototype
 
-**What state lives in the store and what stays inside a component? Why?**
+### Explain: What state lives in the store and what stays inside a component? Why?
 
-State that is shared across multiple pages or needs to survive navigation lives in the Pinia store. For example, the `courts` and `sports` arrays live in `useCatalogStore`, along with the `loading` and `error` flags. This is because the Home page and the Court Detail page both need to know about the courts, and we don't want to re-fetch them from the API every time we navigate between pages. 
+**In Pinia stores:** `courts`, `sports` (useCourtsStore) and `bookings` (useBookingsStore) — shared across routes, fetched from the API once per session, used by multiple views (CourtsView shows the catalogue; CourtDetailView looks a court up with `courtsStore.byId`; MyBookingsView joins bookings to courts).
 
-State that is only relevant to a specific view lives locally inside that component. For example, in `CourtsView.vue`, the `selectedSportId` (which tab is clicked) is a local `ref`. If the user navigates away and comes back, it resets to "All", which is fine. 
+**In components:** `selectedSportId` (CourtsView filter), `date` (CourtDetailView picker), `tab` (MyBookingsView Upcoming/Past), `form`/`errors`/`submitted` (LoginForm) — local UI state that should reset on navigation.
 
-Derived state (like the filtered list of visible courts) is a `computed` property inside the component. It reads from the store state and the local state, but it does not store its own copy. This prevents the data from getting out of sync.
+**Rule:** shared + async → store. Local + synchronous → component. Loading and error live in the store per slice because they describe the fetch, not the view.

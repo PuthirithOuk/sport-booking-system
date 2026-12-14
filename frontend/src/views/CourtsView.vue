@@ -1,23 +1,22 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { storeToRefs } from 'pinia'
 import { RouterLink } from 'vue-router'
-import { useCatalogStore } from '../stores/catalog'
+import { useCourtsStore } from '@/stores/courts'
 
-const store = useCatalogStore()
-// storeToRefs keeps reactivity when destructuring
-const { sports, courts, loading, error } = storeToRefs(store)
+const store = useCourtsStore()
+const { courts, sports, status, error } = storeToRefs(store)
 
 const selectedSportId = ref<number | null>(null)
 
-const visibleCourts = computed(() => {
-  const activeCourts = courts.value.filter(c => c.isActive)
-  if (!selectedSportId.value) return activeCourts
-  return activeCourts.filter(c => c.sportId === selectedSportId.value)
+onMounted(() => {
+  if (status.value === 'idle') store.fetchAll()
 })
 
-onMounted(() => {
-  store.fetchAll()
+const visibleCourts = computed(() => {
+  const active = courts.value.filter(c => c.isActive)
+  if (selectedSportId.value === null) return active
+  return active.filter(c => c.sportId === selectedSportId.value)
 })
 </script>
 
@@ -25,39 +24,22 @@ onMounted(() => {
   <div>
     <h1>Book a Court</h1>
 
-    <!-- Loading State -->
-    <p v-if="loading">Loading courts...</p>
-
-    <!-- Error State -->
-    <div v-else-if="error">
-      <p style="color: red">{{ error }}</p>
-      <button @click="store.fetchAll()">Try again</button>
+    <div class="tabs">
+      <button @click="selectedSportId = null" :class="{ active: selectedSportId === null }">All</button>
+      <button v-for="sport in sports" :key="sport.id" @click="selectedSportId = sport.id" :class="{ active: selectedSportId === sport.id }">
+        {{ sport.name }}
+      </button>
     </div>
 
-    <!-- Success State -->
-    <div v-else>
-      <div class="tabs">
-        <button @click="selectedSportId = null" :class="{ active: !selectedSportId }">All</button>
-        <button 
-          v-for="sport in sports" 
-          :key="sport.id" 
-          @click="selectedSportId = sport.id"
-          :class="{ active: selectedSportId === sport.id }"
-        >
-          {{ sport.name }}
-        </button>
+    <p v-if="status === 'loading'">Loading courts…</p>
+    <p v-else-if="status === 'error'" class="error">{{ error }} <button @click="store.fetchAll()">Try again</button></p>
+    <p v-else-if="visibleCourts.length === 0">No courts found for this sport.</p>
+    <div v-else class="court-list">
+      <div v-for="court in visibleCourts" :key="court.id" class="court-card">
+        <h3>{{ court.name }}</h3>
+        <p>${{ court.pricePerSlot }} / hour</p>
+        <RouterLink :to="`/courts/${court.id}`">View Slots</RouterLink>
       </div>
-
-      <div class="court-list">
-        <div v-for="court in visibleCourts" :key="court.id" class="court-card">
-          <h3>{{ court.name }}</h3>
-          <p>${{ court.pricePerSlot }} / hour</p>
-          <RouterLink :to="`/courts/${court.id}`">View Slots</RouterLink>
-        </div>
-      </div>
-
-      <!-- Empty State -->
-      <p v-if="visibleCourts.length === 0">No courts found for this sport.</p>
     </div>
   </div>
 </template>
@@ -68,4 +50,5 @@ onMounted(() => {
 .tabs button.active { background: black; color: white; }
 .court-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .court-card { border: 1px solid #ccc; padding: 16px; border-radius: 8px; }
+.error { color: #b42318; }
 </style>

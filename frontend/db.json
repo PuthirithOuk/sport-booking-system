@@ -1,0 +1,1618 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Puthirith",
+      "email": "puthirith@example.com",
+      "role": "CUSTOMER"
+    },
+    {
+      "id": 2,
+      "name": "Sokha Meas",
+      "email": "sokha@example.com",
+      "role": "CUSTOMER"
+    },
+    {
+      "id": 3,
+      "name": "Dara Kim",
+      "email": "dara@example.com",
+      "role": "CUSTOMER"
+    },
+    {
+      "id": 4,
+      "name": "John Doe",
+      "email": "john@example.com",
+      "role": "CUSTOMER"
+    },
+    {
+      "id": 5,
+      "name": "Facility Staff",
+      "email": "staff@example.com",
+      "role": "STAFF"
+    }
+  ],
+  "sports": [
+    {
+      "id": 1,
+      "name": "Badminton",
+      "description": "Indoor courts"
+    },
+    {
+      "id": 2,
+      "name": "Basketball",
+      "description": "Outdoor full court"
+    },
+    {
+      "id": 3,
+      "name": "Futsal",
+      "description": "Indoor 5-a-side"
+    }
+  ],
+  "courts": [
+    {
+      "id": 1,
+      "sportId": 1,
+      "name": "Badminton Court A",
+      "pricePerSlot": 10,
+      "isActive": true
+    },
+    {
+      "id": 2,
+      "sportId": 1,
+      "name": "Badminton Court B",
+      "pricePerSlot": 10,
+      "isActive": true
+    },
+    {
+      "id": 3,
+      "sportId": 1,
+      "name": "Badminton Court C",
+      "pricePerSlot": 12,
+      "isActive": true
+    },
+    {
+      "id": 4,
+      "sportId": 2,
+      "name": "Basketball Court 1",
+      "pricePerSlot": 15,
+      "isActive": true
+    },
+    {
+      "id": 5,
+      "sportId": 3,
+      "name": "Futsal Pitch 1",
+      "pricePerSlot": 20,
+      "isActive": true
+    }
+  ],
+  "slots": [
+    {
+      "id": 1110308,
+      "courtId": 1,
+      "startAt": "2026-11-03T01:00:00.000Z",
+      "endAt": "2026-11-03T02:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110309,
+      "courtId": 1,
+      "startAt": "2026-11-03T02:00:00.000Z",
+      "endAt": "2026-11-03T03:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110310,
+      "courtId": 1,
+      "startAt": "2026-11-03T03:00:00.000Z",
+      "endAt": "2026-11-03T04:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110311,
+      "courtId": 1,
+      "startAt": "2026-11-03T04:00:00.000Z",
+      "endAt": "2026-11-03T05:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110312,
+      "courtId": 1,
+      "startAt": "2026-11-03T05:00:00.000Z",
+      "endAt": "2026-11-03T06:00:00.000Z",
+      "status": "BOOKED"
+    },
+    {
+      "id": 1110313,
+      "courtId": 1,
+      "startAt": "2026-11-03T06:00:00.000Z",
+      "endAt": "2026-11-03T07:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110314,
+      "courtId": 1,
+      "startAt": "2026-11-03T07:00:00.000Z",
+      "endAt": "2026-11-03T08:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110315,
+      "courtId": 1,
+      "startAt": "2026-11-03T08:00:00.000Z",
+      "endAt": "2026-11-03T09:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110316,
+      "courtId": 1,
+      "startAt": "2026-11-03T09:00:00.000Z",
+      "endAt": "2026-11-03T10:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110317,
+      "courtId": 1,
+      "startAt": "2026-11-03T10:00:00.000Z",
+      "endAt": "2026-11-03T11:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110318,
+      "courtId": 1,
+      "startAt": "2026-11-03T11:00:00.000Z",
+      "endAt": "2026-11-03T12:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110319,
+      "courtId": 1,
+      "startAt": "2026-11-03T12:00:00.000Z",
+      "endAt": "2026-11-03T13:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110320,
+      "courtId": 1,
+      "startAt": "2026-11-03T13:00:00.000Z",
+      "endAt": "2026-11-03T14:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110321,
+      "courtId": 1,
+      "startAt": "2026-11-03T14:00:00.000Z",
+      "endAt": "2026-11-03T15:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110508,
+      "courtId": 1,
+      "startAt": "2026-11-05T01:00:00.000Z",
+      "endAt": "2026-11-05T02:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110509,
+      "courtId": 1,
+      "startAt": "2026-11-05T02:00:00.000Z",
+      "endAt": "2026-11-05T03:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110510,
+      "courtId": 1,
+      "startAt": "2026-11-05T03:00:00.000Z",
+      "endAt": "2026-11-05T04:00:00.000Z",
+      "status": "BOOKED"
+    },
+    {
+      "id": 1110511,
+      "courtId": 1,
+      "startAt": "2026-11-05T04:00:00.000Z",
+      "endAt": "2026-11-05T05:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110512,
+      "courtId": 1,
+      "startAt": "2026-11-05T05:00:00.000Z",
+      "endAt": "2026-11-05T06:00:00.000Z",
+      "status": "BOOKED"
+    },
+    {
+      "id": 1110513,
+      "courtId": 1,
+      "startAt": "2026-11-05T06:00:00.000Z",
+      "endAt": "2026-11-05T07:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110514,
+      "courtId": 1,
+      "startAt": "2026-11-05T07:00:00.000Z",
+      "endAt": "2026-11-05T08:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110515,
+      "courtId": 1,
+      "startAt": "2026-11-05T08:00:00.000Z",
+      "endAt": "2026-11-05T09:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110516,
+      "courtId": 1,
+      "startAt": "2026-11-05T09:00:00.000Z",
+      "endAt": "2026-11-05T10:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110517,
+      "courtId": 1,
+      "startAt": "2026-11-05T10:00:00.000Z",
+      "endAt": "2026-11-05T11:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110518,
+      "courtId": 1,
+      "startAt": "2026-11-05T11:00:00.000Z",
+      "endAt": "2026-11-05T12:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110519,
+      "courtId": 1,
+      "startAt": "2026-11-05T12:00:00.000Z",
+      "endAt": "2026-11-05T13:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110520,
+      "courtId": 1,
+      "startAt": "2026-11-05T13:00:00.000Z",
+      "endAt": "2026-11-05T14:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110521,
+      "courtId": 1,
+      "startAt": "2026-11-05T14:00:00.000Z",
+      "endAt": "2026-11-05T15:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110608,
+      "courtId": 1,
+      "startAt": "2026-11-06T01:00:00.000Z",
+      "endAt": "2026-11-06T02:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110609,
+      "courtId": 1,
+      "startAt": "2026-11-06T02:00:00.000Z",
+      "endAt": "2026-11-06T03:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110610,
+      "courtId": 1,
+      "startAt": "2026-11-06T03:00:00.000Z",
+      "endAt": "2026-11-06T04:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110611,
+      "courtId": 1,
+      "startAt": "2026-11-06T04:00:00.000Z",
+      "endAt": "2026-11-06T05:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110612,
+      "courtId": 1,
+      "startAt": "2026-11-06T05:00:00.000Z",
+      "endAt": "2026-11-06T06:00:00.000Z",
+      "status": "BOOKED"
+    },
+    {
+      "id": 1110613,
+      "courtId": 1,
+      "startAt": "2026-11-06T06:00:00.000Z",
+      "endAt": "2026-11-06T07:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110614,
+      "courtId": 1,
+      "startAt": "2026-11-06T07:00:00.000Z",
+      "endAt": "2026-11-06T08:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110615,
+      "courtId": 1,
+      "startAt": "2026-11-06T08:00:00.000Z",
+      "endAt": "2026-11-06T09:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110616,
+      "courtId": 1,
+      "startAt": "2026-11-06T09:00:00.000Z",
+      "endAt": "2026-11-06T10:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110617,
+      "courtId": 1,
+      "startAt": "2026-11-06T10:00:00.000Z",
+      "endAt": "2026-11-06T11:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110618,
+      "courtId": 1,
+      "startAt": "2026-11-06T11:00:00.000Z",
+      "endAt": "2026-11-06T12:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110619,
+      "courtId": 1,
+      "startAt": "2026-11-06T12:00:00.000Z",
+      "endAt": "2026-11-06T13:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110620,
+      "courtId": 1,
+      "startAt": "2026-11-06T13:00:00.000Z",
+      "endAt": "2026-11-06T14:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 1110621,
+      "courtId": 1,
+      "startAt": "2026-11-06T14:00:00.000Z",
+      "endAt": "2026-11-06T15:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110308,
+      "courtId": 2,
+      "startAt": "2026-11-03T01:00:00.000Z",
+      "endAt": "2026-11-03T02:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110309,
+      "courtId": 2,
+      "startAt": "2026-11-03T02:00:00.000Z",
+      "endAt": "2026-11-03T03:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110310,
+      "courtId": 2,
+      "startAt": "2026-11-03T03:00:00.000Z",
+      "endAt": "2026-11-03T04:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110311,
+      "courtId": 2,
+      "startAt": "2026-11-03T04:00:00.000Z",
+      "endAt": "2026-11-03T05:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110312,
+      "courtId": 2,
+      "startAt": "2026-11-03T05:00:00.000Z",
+      "endAt": "2026-11-03T06:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110313,
+      "courtId": 2,
+      "startAt": "2026-11-03T06:00:00.000Z",
+      "endAt": "2026-11-03T07:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110314,
+      "courtId": 2,
+      "startAt": "2026-11-03T07:00:00.000Z",
+      "endAt": "2026-11-03T08:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110315,
+      "courtId": 2,
+      "startAt": "2026-11-03T08:00:00.000Z",
+      "endAt": "2026-11-03T09:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110316,
+      "courtId": 2,
+      "startAt": "2026-11-03T09:00:00.000Z",
+      "endAt": "2026-11-03T10:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110317,
+      "courtId": 2,
+      "startAt": "2026-11-03T10:00:00.000Z",
+      "endAt": "2026-11-03T11:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110318,
+      "courtId": 2,
+      "startAt": "2026-11-03T11:00:00.000Z",
+      "endAt": "2026-11-03T12:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110319,
+      "courtId": 2,
+      "startAt": "2026-11-03T12:00:00.000Z",
+      "endAt": "2026-11-03T13:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110320,
+      "courtId": 2,
+      "startAt": "2026-11-03T13:00:00.000Z",
+      "endAt": "2026-11-03T14:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110321,
+      "courtId": 2,
+      "startAt": "2026-11-03T14:00:00.000Z",
+      "endAt": "2026-11-03T15:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110508,
+      "courtId": 2,
+      "startAt": "2026-11-05T01:00:00.000Z",
+      "endAt": "2026-11-05T02:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110509,
+      "courtId": 2,
+      "startAt": "2026-11-05T02:00:00.000Z",
+      "endAt": "2026-11-05T03:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110510,
+      "courtId": 2,
+      "startAt": "2026-11-05T03:00:00.000Z",
+      "endAt": "2026-11-05T04:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110511,
+      "courtId": 2,
+      "startAt": "2026-11-05T04:00:00.000Z",
+      "endAt": "2026-11-05T05:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110512,
+      "courtId": 2,
+      "startAt": "2026-11-05T05:00:00.000Z",
+      "endAt": "2026-11-05T06:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110513,
+      "courtId": 2,
+      "startAt": "2026-11-05T06:00:00.000Z",
+      "endAt": "2026-11-05T07:00:00.000Z",
+      "status": "BOOKED"
+    },
+    {
+      "id": 2110514,
+      "courtId": 2,
+      "startAt": "2026-11-05T07:00:00.000Z",
+      "endAt": "2026-11-05T08:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110515,
+      "courtId": 2,
+      "startAt": "2026-11-05T08:00:00.000Z",
+      "endAt": "2026-11-05T09:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110516,
+      "courtId": 2,
+      "startAt": "2026-11-05T09:00:00.000Z",
+      "endAt": "2026-11-05T10:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110517,
+      "courtId": 2,
+      "startAt": "2026-11-05T10:00:00.000Z",
+      "endAt": "2026-11-05T11:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110518,
+      "courtId": 2,
+      "startAt": "2026-11-05T11:00:00.000Z",
+      "endAt": "2026-11-05T12:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110519,
+      "courtId": 2,
+      "startAt": "2026-11-05T12:00:00.000Z",
+      "endAt": "2026-11-05T13:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110520,
+      "courtId": 2,
+      "startAt": "2026-11-05T13:00:00.000Z",
+      "endAt": "2026-11-05T14:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110521,
+      "courtId": 2,
+      "startAt": "2026-11-05T14:00:00.000Z",
+      "endAt": "2026-11-05T15:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110608,
+      "courtId": 2,
+      "startAt": "2026-11-06T01:00:00.000Z",
+      "endAt": "2026-11-06T02:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110609,
+      "courtId": 2,
+      "startAt": "2026-11-06T02:00:00.000Z",
+      "endAt": "2026-11-06T03:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110610,
+      "courtId": 2,
+      "startAt": "2026-11-06T03:00:00.000Z",
+      "endAt": "2026-11-06T04:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110611,
+      "courtId": 2,
+      "startAt": "2026-11-06T04:00:00.000Z",
+      "endAt": "2026-11-06T05:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110612,
+      "courtId": 2,
+      "startAt": "2026-11-06T05:00:00.000Z",
+      "endAt": "2026-11-06T06:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110613,
+      "courtId": 2,
+      "startAt": "2026-11-06T06:00:00.000Z",
+      "endAt": "2026-11-06T07:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110614,
+      "courtId": 2,
+      "startAt": "2026-11-06T07:00:00.000Z",
+      "endAt": "2026-11-06T08:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110615,
+      "courtId": 2,
+      "startAt": "2026-11-06T08:00:00.000Z",
+      "endAt": "2026-11-06T09:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110616,
+      "courtId": 2,
+      "startAt": "2026-11-06T09:00:00.000Z",
+      "endAt": "2026-11-06T10:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110617,
+      "courtId": 2,
+      "startAt": "2026-11-06T10:00:00.000Z",
+      "endAt": "2026-11-06T11:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110618,
+      "courtId": 2,
+      "startAt": "2026-11-06T11:00:00.000Z",
+      "endAt": "2026-11-06T12:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110619,
+      "courtId": 2,
+      "startAt": "2026-11-06T12:00:00.000Z",
+      "endAt": "2026-11-06T13:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110620,
+      "courtId": 2,
+      "startAt": "2026-11-06T13:00:00.000Z",
+      "endAt": "2026-11-06T14:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 2110621,
+      "courtId": 2,
+      "startAt": "2026-11-06T14:00:00.000Z",
+      "endAt": "2026-11-06T15:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110308,
+      "courtId": 3,
+      "startAt": "2026-11-03T01:00:00.000Z",
+      "endAt": "2026-11-03T02:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110309,
+      "courtId": 3,
+      "startAt": "2026-11-03T02:00:00.000Z",
+      "endAt": "2026-11-03T03:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110310,
+      "courtId": 3,
+      "startAt": "2026-11-03T03:00:00.000Z",
+      "endAt": "2026-11-03T04:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110311,
+      "courtId": 3,
+      "startAt": "2026-11-03T04:00:00.000Z",
+      "endAt": "2026-11-03T05:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110312,
+      "courtId": 3,
+      "startAt": "2026-11-03T05:00:00.000Z",
+      "endAt": "2026-11-03T06:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110313,
+      "courtId": 3,
+      "startAt": "2026-11-03T06:00:00.000Z",
+      "endAt": "2026-11-03T07:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110314,
+      "courtId": 3,
+      "startAt": "2026-11-03T07:00:00.000Z",
+      "endAt": "2026-11-03T08:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110315,
+      "courtId": 3,
+      "startAt": "2026-11-03T08:00:00.000Z",
+      "endAt": "2026-11-03T09:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110316,
+      "courtId": 3,
+      "startAt": "2026-11-03T09:00:00.000Z",
+      "endAt": "2026-11-03T10:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110317,
+      "courtId": 3,
+      "startAt": "2026-11-03T10:00:00.000Z",
+      "endAt": "2026-11-03T11:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110318,
+      "courtId": 3,
+      "startAt": "2026-11-03T11:00:00.000Z",
+      "endAt": "2026-11-03T12:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110319,
+      "courtId": 3,
+      "startAt": "2026-11-03T12:00:00.000Z",
+      "endAt": "2026-11-03T13:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110320,
+      "courtId": 3,
+      "startAt": "2026-11-03T13:00:00.000Z",
+      "endAt": "2026-11-03T14:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110321,
+      "courtId": 3,
+      "startAt": "2026-11-03T14:00:00.000Z",
+      "endAt": "2026-11-03T15:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110508,
+      "courtId": 3,
+      "startAt": "2026-11-05T01:00:00.000Z",
+      "endAt": "2026-11-05T02:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110509,
+      "courtId": 3,
+      "startAt": "2026-11-05T02:00:00.000Z",
+      "endAt": "2026-11-05T03:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110510,
+      "courtId": 3,
+      "startAt": "2026-11-05T03:00:00.000Z",
+      "endAt": "2026-11-05T04:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110511,
+      "courtId": 3,
+      "startAt": "2026-11-05T04:00:00.000Z",
+      "endAt": "2026-11-05T05:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110512,
+      "courtId": 3,
+      "startAt": "2026-11-05T05:00:00.000Z",
+      "endAt": "2026-11-05T06:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110513,
+      "courtId": 3,
+      "startAt": "2026-11-05T06:00:00.000Z",
+      "endAt": "2026-11-05T07:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110514,
+      "courtId": 3,
+      "startAt": "2026-11-05T07:00:00.000Z",
+      "endAt": "2026-11-05T08:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110515,
+      "courtId": 3,
+      "startAt": "2026-11-05T08:00:00.000Z",
+      "endAt": "2026-11-05T09:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110516,
+      "courtId": 3,
+      "startAt": "2026-11-05T09:00:00.000Z",
+      "endAt": "2026-11-05T10:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110517,
+      "courtId": 3,
+      "startAt": "2026-11-05T10:00:00.000Z",
+      "endAt": "2026-11-05T11:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110518,
+      "courtId": 3,
+      "startAt": "2026-11-05T11:00:00.000Z",
+      "endAt": "2026-11-05T12:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110519,
+      "courtId": 3,
+      "startAt": "2026-11-05T12:00:00.000Z",
+      "endAt": "2026-11-05T13:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110520,
+      "courtId": 3,
+      "startAt": "2026-11-05T13:00:00.000Z",
+      "endAt": "2026-11-05T14:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110521,
+      "courtId": 3,
+      "startAt": "2026-11-05T14:00:00.000Z",
+      "endAt": "2026-11-05T15:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110608,
+      "courtId": 3,
+      "startAt": "2026-11-06T01:00:00.000Z",
+      "endAt": "2026-11-06T02:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110609,
+      "courtId": 3,
+      "startAt": "2026-11-06T02:00:00.000Z",
+      "endAt": "2026-11-06T03:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110610,
+      "courtId": 3,
+      "startAt": "2026-11-06T03:00:00.000Z",
+      "endAt": "2026-11-06T04:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110611,
+      "courtId": 3,
+      "startAt": "2026-11-06T04:00:00.000Z",
+      "endAt": "2026-11-06T05:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110612,
+      "courtId": 3,
+      "startAt": "2026-11-06T05:00:00.000Z",
+      "endAt": "2026-11-06T06:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110613,
+      "courtId": 3,
+      "startAt": "2026-11-06T06:00:00.000Z",
+      "endAt": "2026-11-06T07:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110614,
+      "courtId": 3,
+      "startAt": "2026-11-06T07:00:00.000Z",
+      "endAt": "2026-11-06T08:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110615,
+      "courtId": 3,
+      "startAt": "2026-11-06T08:00:00.000Z",
+      "endAt": "2026-11-06T09:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110616,
+      "courtId": 3,
+      "startAt": "2026-11-06T09:00:00.000Z",
+      "endAt": "2026-11-06T10:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110617,
+      "courtId": 3,
+      "startAt": "2026-11-06T10:00:00.000Z",
+      "endAt": "2026-11-06T11:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110618,
+      "courtId": 3,
+      "startAt": "2026-11-06T11:00:00.000Z",
+      "endAt": "2026-11-06T12:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110619,
+      "courtId": 3,
+      "startAt": "2026-11-06T12:00:00.000Z",
+      "endAt": "2026-11-06T13:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110620,
+      "courtId": 3,
+      "startAt": "2026-11-06T13:00:00.000Z",
+      "endAt": "2026-11-06T14:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 3110621,
+      "courtId": 3,
+      "startAt": "2026-11-06T14:00:00.000Z",
+      "endAt": "2026-11-06T15:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110308,
+      "courtId": 4,
+      "startAt": "2026-11-03T01:00:00.000Z",
+      "endAt": "2026-11-03T02:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110309,
+      "courtId": 4,
+      "startAt": "2026-11-03T02:00:00.000Z",
+      "endAt": "2026-11-03T03:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110310,
+      "courtId": 4,
+      "startAt": "2026-11-03T03:00:00.000Z",
+      "endAt": "2026-11-03T04:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110311,
+      "courtId": 4,
+      "startAt": "2026-11-03T04:00:00.000Z",
+      "endAt": "2026-11-03T05:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110312,
+      "courtId": 4,
+      "startAt": "2026-11-03T05:00:00.000Z",
+      "endAt": "2026-11-03T06:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110313,
+      "courtId": 4,
+      "startAt": "2026-11-03T06:00:00.000Z",
+      "endAt": "2026-11-03T07:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110314,
+      "courtId": 4,
+      "startAt": "2026-11-03T07:00:00.000Z",
+      "endAt": "2026-11-03T08:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110315,
+      "courtId": 4,
+      "startAt": "2026-11-03T08:00:00.000Z",
+      "endAt": "2026-11-03T09:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110316,
+      "courtId": 4,
+      "startAt": "2026-11-03T09:00:00.000Z",
+      "endAt": "2026-11-03T10:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110317,
+      "courtId": 4,
+      "startAt": "2026-11-03T10:00:00.000Z",
+      "endAt": "2026-11-03T11:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110318,
+      "courtId": 4,
+      "startAt": "2026-11-03T11:00:00.000Z",
+      "endAt": "2026-11-03T12:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110319,
+      "courtId": 4,
+      "startAt": "2026-11-03T12:00:00.000Z",
+      "endAt": "2026-11-03T13:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110320,
+      "courtId": 4,
+      "startAt": "2026-11-03T13:00:00.000Z",
+      "endAt": "2026-11-03T14:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110321,
+      "courtId": 4,
+      "startAt": "2026-11-03T14:00:00.000Z",
+      "endAt": "2026-11-03T15:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110508,
+      "courtId": 4,
+      "startAt": "2026-11-05T01:00:00.000Z",
+      "endAt": "2026-11-05T02:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110509,
+      "courtId": 4,
+      "startAt": "2026-11-05T02:00:00.000Z",
+      "endAt": "2026-11-05T03:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110510,
+      "courtId": 4,
+      "startAt": "2026-11-05T03:00:00.000Z",
+      "endAt": "2026-11-05T04:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110511,
+      "courtId": 4,
+      "startAt": "2026-11-05T04:00:00.000Z",
+      "endAt": "2026-11-05T05:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110512,
+      "courtId": 4,
+      "startAt": "2026-11-05T05:00:00.000Z",
+      "endAt": "2026-11-05T06:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110513,
+      "courtId": 4,
+      "startAt": "2026-11-05T06:00:00.000Z",
+      "endAt": "2026-11-05T07:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110514,
+      "courtId": 4,
+      "startAt": "2026-11-05T07:00:00.000Z",
+      "endAt": "2026-11-05T08:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110515,
+      "courtId": 4,
+      "startAt": "2026-11-05T08:00:00.000Z",
+      "endAt": "2026-11-05T09:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110516,
+      "courtId": 4,
+      "startAt": "2026-11-05T09:00:00.000Z",
+      "endAt": "2026-11-05T10:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110517,
+      "courtId": 4,
+      "startAt": "2026-11-05T10:00:00.000Z",
+      "endAt": "2026-11-05T11:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110518,
+      "courtId": 4,
+      "startAt": "2026-11-05T11:00:00.000Z",
+      "endAt": "2026-11-05T12:00:00.000Z",
+      "status": "BOOKED"
+    },
+    {
+      "id": 4110519,
+      "courtId": 4,
+      "startAt": "2026-11-05T12:00:00.000Z",
+      "endAt": "2026-11-05T13:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110520,
+      "courtId": 4,
+      "startAt": "2026-11-05T13:00:00.000Z",
+      "endAt": "2026-11-05T14:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110521,
+      "courtId": 4,
+      "startAt": "2026-11-05T14:00:00.000Z",
+      "endAt": "2026-11-05T15:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110608,
+      "courtId": 4,
+      "startAt": "2026-11-06T01:00:00.000Z",
+      "endAt": "2026-11-06T02:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110609,
+      "courtId": 4,
+      "startAt": "2026-11-06T02:00:00.000Z",
+      "endAt": "2026-11-06T03:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110610,
+      "courtId": 4,
+      "startAt": "2026-11-06T03:00:00.000Z",
+      "endAt": "2026-11-06T04:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110611,
+      "courtId": 4,
+      "startAt": "2026-11-06T04:00:00.000Z",
+      "endAt": "2026-11-06T05:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110612,
+      "courtId": 4,
+      "startAt": "2026-11-06T05:00:00.000Z",
+      "endAt": "2026-11-06T06:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110613,
+      "courtId": 4,
+      "startAt": "2026-11-06T06:00:00.000Z",
+      "endAt": "2026-11-06T07:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110614,
+      "courtId": 4,
+      "startAt": "2026-11-06T07:00:00.000Z",
+      "endAt": "2026-11-06T08:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110615,
+      "courtId": 4,
+      "startAt": "2026-11-06T08:00:00.000Z",
+      "endAt": "2026-11-06T09:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110616,
+      "courtId": 4,
+      "startAt": "2026-11-06T09:00:00.000Z",
+      "endAt": "2026-11-06T10:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110617,
+      "courtId": 4,
+      "startAt": "2026-11-06T10:00:00.000Z",
+      "endAt": "2026-11-06T11:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110618,
+      "courtId": 4,
+      "startAt": "2026-11-06T11:00:00.000Z",
+      "endAt": "2026-11-06T12:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110619,
+      "courtId": 4,
+      "startAt": "2026-11-06T12:00:00.000Z",
+      "endAt": "2026-11-06T13:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110620,
+      "courtId": 4,
+      "startAt": "2026-11-06T13:00:00.000Z",
+      "endAt": "2026-11-06T14:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 4110621,
+      "courtId": 4,
+      "startAt": "2026-11-06T14:00:00.000Z",
+      "endAt": "2026-11-06T15:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110308,
+      "courtId": 5,
+      "startAt": "2026-11-03T01:00:00.000Z",
+      "endAt": "2026-11-03T02:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110309,
+      "courtId": 5,
+      "startAt": "2026-11-03T02:00:00.000Z",
+      "endAt": "2026-11-03T03:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110310,
+      "courtId": 5,
+      "startAt": "2026-11-03T03:00:00.000Z",
+      "endAt": "2026-11-03T04:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110311,
+      "courtId": 5,
+      "startAt": "2026-11-03T04:00:00.000Z",
+      "endAt": "2026-11-03T05:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110312,
+      "courtId": 5,
+      "startAt": "2026-11-03T05:00:00.000Z",
+      "endAt": "2026-11-03T06:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110313,
+      "courtId": 5,
+      "startAt": "2026-11-03T06:00:00.000Z",
+      "endAt": "2026-11-03T07:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110314,
+      "courtId": 5,
+      "startAt": "2026-11-03T07:00:00.000Z",
+      "endAt": "2026-11-03T08:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110315,
+      "courtId": 5,
+      "startAt": "2026-11-03T08:00:00.000Z",
+      "endAt": "2026-11-03T09:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110316,
+      "courtId": 5,
+      "startAt": "2026-11-03T09:00:00.000Z",
+      "endAt": "2026-11-03T10:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110317,
+      "courtId": 5,
+      "startAt": "2026-11-03T10:00:00.000Z",
+      "endAt": "2026-11-03T11:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110318,
+      "courtId": 5,
+      "startAt": "2026-11-03T11:00:00.000Z",
+      "endAt": "2026-11-03T12:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110319,
+      "courtId": 5,
+      "startAt": "2026-11-03T12:00:00.000Z",
+      "endAt": "2026-11-03T13:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110320,
+      "courtId": 5,
+      "startAt": "2026-11-03T13:00:00.000Z",
+      "endAt": "2026-11-03T14:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110321,
+      "courtId": 5,
+      "startAt": "2026-11-03T14:00:00.000Z",
+      "endAt": "2026-11-03T15:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110508,
+      "courtId": 5,
+      "startAt": "2026-11-05T01:00:00.000Z",
+      "endAt": "2026-11-05T02:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110509,
+      "courtId": 5,
+      "startAt": "2026-11-05T02:00:00.000Z",
+      "endAt": "2026-11-05T03:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110510,
+      "courtId": 5,
+      "startAt": "2026-11-05T03:00:00.000Z",
+      "endAt": "2026-11-05T04:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110511,
+      "courtId": 5,
+      "startAt": "2026-11-05T04:00:00.000Z",
+      "endAt": "2026-11-05T05:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110512,
+      "courtId": 5,
+      "startAt": "2026-11-05T05:00:00.000Z",
+      "endAt": "2026-11-05T06:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110513,
+      "courtId": 5,
+      "startAt": "2026-11-05T06:00:00.000Z",
+      "endAt": "2026-11-05T07:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110514,
+      "courtId": 5,
+      "startAt": "2026-11-05T07:00:00.000Z",
+      "endAt": "2026-11-05T08:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110515,
+      "courtId": 5,
+      "startAt": "2026-11-05T08:00:00.000Z",
+      "endAt": "2026-11-05T09:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110516,
+      "courtId": 5,
+      "startAt": "2026-11-05T09:00:00.000Z",
+      "endAt": "2026-11-05T10:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110517,
+      "courtId": 5,
+      "startAt": "2026-11-05T10:00:00.000Z",
+      "endAt": "2026-11-05T11:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110518,
+      "courtId": 5,
+      "startAt": "2026-11-05T11:00:00.000Z",
+      "endAt": "2026-11-05T12:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110519,
+      "courtId": 5,
+      "startAt": "2026-11-05T12:00:00.000Z",
+      "endAt": "2026-11-05T13:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110520,
+      "courtId": 5,
+      "startAt": "2026-11-05T13:00:00.000Z",
+      "endAt": "2026-11-05T14:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110521,
+      "courtId": 5,
+      "startAt": "2026-11-05T14:00:00.000Z",
+      "endAt": "2026-11-05T15:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110608,
+      "courtId": 5,
+      "startAt": "2026-11-06T01:00:00.000Z",
+      "endAt": "2026-11-06T02:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110609,
+      "courtId": 5,
+      "startAt": "2026-11-06T02:00:00.000Z",
+      "endAt": "2026-11-06T03:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110610,
+      "courtId": 5,
+      "startAt": "2026-11-06T03:00:00.000Z",
+      "endAt": "2026-11-06T04:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110611,
+      "courtId": 5,
+      "startAt": "2026-11-06T04:00:00.000Z",
+      "endAt": "2026-11-06T05:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110612,
+      "courtId": 5,
+      "startAt": "2026-11-06T05:00:00.000Z",
+      "endAt": "2026-11-06T06:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110613,
+      "courtId": 5,
+      "startAt": "2026-11-06T06:00:00.000Z",
+      "endAt": "2026-11-06T07:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110614,
+      "courtId": 5,
+      "startAt": "2026-11-06T07:00:00.000Z",
+      "endAt": "2026-11-06T08:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110615,
+      "courtId": 5,
+      "startAt": "2026-11-06T08:00:00.000Z",
+      "endAt": "2026-11-06T09:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110616,
+      "courtId": 5,
+      "startAt": "2026-11-06T09:00:00.000Z",
+      "endAt": "2026-11-06T10:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110617,
+      "courtId": 5,
+      "startAt": "2026-11-06T10:00:00.000Z",
+      "endAt": "2026-11-06T11:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110618,
+      "courtId": 5,
+      "startAt": "2026-11-06T11:00:00.000Z",
+      "endAt": "2026-11-06T12:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110619,
+      "courtId": 5,
+      "startAt": "2026-11-06T12:00:00.000Z",
+      "endAt": "2026-11-06T13:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110620,
+      "courtId": 5,
+      "startAt": "2026-11-06T13:00:00.000Z",
+      "endAt": "2026-11-06T14:00:00.000Z",
+      "status": "AVAILABLE"
+    },
+    {
+      "id": 5110621,
+      "courtId": 5,
+      "startAt": "2026-11-06T14:00:00.000Z",
+      "endAt": "2026-11-06T15:00:00.000Z",
+      "status": "AVAILABLE"
+    }
+  ],
+  "bookings": [
+    {
+      "id": 1,
+      "userId": 1,
+      "courtSlotId": 1110510,
+      "status": "CONFIRMED",
+      "createdAt": "2026-11-04T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "courtSlotId": 4110518,
+      "status": "CONFIRMED",
+      "createdAt": "2026-11-04T11:30:00Z"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "courtSlotId": 1110612,
+      "status": "CONFIRMED",
+      "createdAt": "2026-11-04T12:00:00Z"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "courtSlotId": 1110312,
+      "status": "CONFIRMED",
+      "createdAt": "2026-11-01T08:00:00Z"
+    },
+    {
+      "id": 5,
+      "userId": 1,
+      "courtSlotId": 2110609,
+      "status": "CANCELLED",
+      "createdAt": "2026-11-02T09:00:00Z"
+    },
+    {
+      "id": 6,
+      "userId": 4,
+      "courtSlotId": 1110512,
+      "status": "CONFIRMED",
+      "createdAt": "2026-11-04T13:00:00Z"
+    },
+    {
+      "id": 7,
+      "userId": 2,
+      "courtSlotId": 2110513,
+      "status": "CONFIRMED",
+      "createdAt": "2026-11-04T14:00:00Z"
+    },
+    {
+      "id": 8,
+      "userId": 3,
+      "courtSlotId": 3110514,
+      "status": "CANCELLED",
+      "createdAt": "2026-11-04T15:00:00Z"
+    }
+  ]
+}

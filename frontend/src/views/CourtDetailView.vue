@@ -12,7 +12,18 @@ const courtsStore = useCourtsStore()
 const bookingsStore = useBookingsStore()
 
 const courtId = computed(() => Number(route.params.id))
+
+// Key fix: if the store hasn't loaded yet (direct URL / refresh),
+// kick off fetchAll here too. App.vue also does it, but if the app
+// mounted straight to /courts/1, this view must not race the store.
+if (courtsStore.status === 'idle') {
+  courtsStore.fetchAll()
+}
+
 const court = computed(() => courtsStore.byId(courtId.value))
+const courtsLoading = computed(
+  () => courtsStore.status === 'idle' || courtsStore.status === 'loading',
+)
 
 const date = ref('2026-11-05')
 const slots = ref<CourtSlot[]>([])
@@ -54,7 +65,12 @@ function formatTime(iso: string) {
 </script>
 
 <template>
-  <div v-if="court">
+  <p v-if="courtsLoading">Loading court…</p>
+  <p v-else-if="courtsStore.status === 'error'" class="error">
+    {{ courtsStore.error }}
+    <button @click="courtsStore.fetchAll()">Try again</button>
+  </p>
+  <div v-else-if="court">
     <h1>{{ court.name }}</h1>
     <p>Price: ${{ court.pricePerSlot }} / hour</p>
 
@@ -89,4 +105,5 @@ function formatTime(iso: string) {
 .slot-grid button { padding: 10px 20px; cursor: pointer; }
 .slot-grid button.booked { background: #eee; color: #aaa; cursor: not-allowed; }
 .slot-grid button.past { background: #f8f8f8; color: #bbb; cursor: not-allowed; }
+.error { color: #b42318; }
 </style>

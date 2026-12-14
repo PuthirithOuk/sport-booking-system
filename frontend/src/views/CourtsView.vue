@@ -1,19 +1,20 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
+import { storeToRefs } from 'pinia'
 import { RouterLink } from 'vue-router'
-import type { Court, Sport } from '../types'
+import { useCourtsStore } from '@/stores/courts'
 
-const props = defineProps<{
-  courts: Court[]
-  sports: Sport[]
-  loading: boolean
-  error: string | null
-}>()
+const store = useCourtsStore()
+const { courts, sports, status, error } = storeToRefs(store)
 
 const selectedSportId = ref<number | null>(null)
 
+onMounted(() => {
+  if (status.value === 'idle') store.fetchAll()
+})
+
 const visibleCourts = computed(() => {
-  const active = props.courts.filter(c => c.isActive)
+  const active = courts.value.filter(c => c.isActive)
   if (selectedSportId.value === null) return active
   return active.filter(c => c.sportId === selectedSportId.value)
 })
@@ -25,18 +26,13 @@ const visibleCourts = computed(() => {
 
     <div class="tabs">
       <button @click="selectedSportId = null" :class="{ active: selectedSportId === null }">All</button>
-      <button
-        v-for="sport in sports"
-        :key="sport.id"
-        @click="selectedSportId = sport.id"
-        :class="{ active: selectedSportId === sport.id }"
-      >
+      <button v-for="sport in sports" :key="sport.id" @click="selectedSportId = sport.id" :class="{ active: selectedSportId === sport.id }">
         {{ sport.name }}
       </button>
     </div>
 
-    <p v-if="loading">Loading courts…</p>
-    <p v-else-if="error" class="error">{{ error }}</p>
+    <p v-if="status === 'loading'">Loading courts…</p>
+    <p v-else-if="status === 'error'" class="error">{{ error }} <button @click="store.fetchAll()">Try again</button></p>
     <p v-else-if="visibleCourts.length === 0">No courts found for this sport.</p>
     <div v-else class="court-list">
       <div v-for="court in visibleCourts" :key="court.id" class="court-card">

@@ -1,54 +1,55 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
-import type { Court, CourtSlot } from '../types'
-import { NOW } from '../data'
-
-const props = defineProps<{
-  courts: Court[]
-  slots: CourtSlot[]
-}>()
-
-const emit = defineEmits<{
-  book: [slotId: number]
-}>()
+import { useCourtsStore } from '@/stores/courts'
+import { useBookingsStore } from '@/stores/bookings'
+import { slotsApi } from '@/api/slots'
+import type { CourtSlot } from '@/types'
+import { NOW } from '@/data/clock'
 
 const route = useRoute()
+const courtsStore = useCourtsStore()
+const bookingsStore = useBookingsStore()
+
 const courtId = computed(() => Number(route.params.id))
-const court = computed(() => props.courts.find(c => c.id === courtId.value))
+const court = computed(() => courtsStore.byId(courtId.value))
 
-// Only one day at a time, like the wireframe
-const date = ref<string>('2026-11-05')
+const date = ref('2026-11-05')
+const slots = ref<CourtSlot[]>([])
+const loading = ref(true)
+const error = ref<string | null>(null)
 
-const courtSlots = computed(() =>
-  props.slots
-    .filter(s => s.courtId === courtId.value)
-    .filter(s => toPPDate(s.startAt) === date.value)
-    .sort((a, b) => a.startAt.localeCompare(b.startAt)),
-)
-
-// All days that have slots for this court, for the picker
-const availableDates = computed(() => {
-  const set = new Set<string>()
-  for (const s of props.slots) {
-    if (s.courtId === courtId.value) set.add(toPPDate(s.startAt))
+async function loadSlots() {
+  loading.value = true
+  error.value = null
+  try {
+    slots.value = await slotsApi.byCourtOnDate(courtId.value, date.value)
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : 'Failed to load slots'
+  } finally {
+    loading.value = false
   }
-  return [...set].sort()
-})
-
-function toPPDate(iso: string): string {
-  return new Date(iso).toLocaleDateString('en-CA', { timeZone: 'Asia/Phnom_Penh' })
 }
+
+watch([courtId, date], () => loadSlots(), { immediate: true })
+
+function isPast(iso: string) { return new Date(iso) <= new Date(NOW) }
+function canBook(s: CourtSlot) { return s.status === 'AVAILABLE' && !isPast(s.startAt) }
+
+async function onBook(slot: CourtSlot) {
+  if (!canBook(slot)) return
+  try {
+    await bookingsStore.book(slot.id)
+    slot.status = 'BOOKED'
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : 'Booking failed'
+  }
+}
+
 function formatTime(iso: string) {
   return new Date(iso).toLocaleTimeString('en-GB', {
     hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Phnom_Penh',
   })
-}
-function isPast(iso: string) {
-  return new Date(iso) <= new Date(NOW)
-}
-function canBook(slot: CourtSlot) {
-  return slot.status === 'AVAILABLE' && !isPast(slot.startAt)
 }
 </script>
 
@@ -57,22 +58,19 @@ function canBook(slot: CourtSlot) {
     <h1>{{ court.name }}</h1>
     <p>Price: ${{ court.pricePerSlot }} / hour</p>
 
-    <label>
-      Date:
-      <select v-model="date">
-        <option v-for="d in availableDates" :key="d" :value="d">{{ d }}</option>
-      </select>
-    </label>
+    <label>Date: <input v-model="date" type="date" /></label>
 
     <h3>Available Slots</h3>
-    <p v-if="courtSlots.length === 0">No slots for this date.</p>
+    <p v-if="loading">Loading slots…</p>
+    <p v-else-if="error" class="error">{{ error }}</p>
+    <p v-else-if="slots.length === 0">No slots for this date.</p>
     <div v-else class="slot-grid">
       <button
-        v-for="slot in courtSlots"
+        v-for="slot in slots"
         :key="slot.id"
         :disabled="!canBook(slot)"
         :class="{ booked: slot.status === 'BOOKED', past: isPast(slot.startAt) && slot.status === 'AVAILABLE' }"
-        @click="emit('book', slot.id)"
+        @click="onBook(slot)"
       >
         {{ formatTime(slot.startAt) }}
       </button>

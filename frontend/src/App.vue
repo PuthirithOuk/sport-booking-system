@@ -14,6 +14,7 @@ onMounted(() => {
     <nav>
       <RouterLink to="/">Home</RouterLink>
       <RouterLink to="/bookings">My Bookings</RouterLink>
+      <RouterLink to="/login">Login</RouterLink>
     </nav>
     <main>
       <RouterView />

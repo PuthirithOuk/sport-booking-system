@@ -1,24 +1,27 @@
 # sport-booking-system
-One sentence on what it does and for whom. Live URL (if deployed). 
- 
-## Screenshots 
- 
-## Architecture 
-Diagram or short description: web (Vue) -> api (NestJS) -> PostgreSQL. 
- 
-## Run it locally 
-1. cp api/.env.example api/.env 
-2. docker compose up 
-3. Open http://localhost:5173 
- 
-## Environment variables 
-| Name | Purpose | Example | 
- 
-## Test accounts 
-| Role | Email | Password | 
- 
-## API documentation 
-Swagger at /api/docs 
- 
-## Tests 
-How to run unit and e2e tests.
+
+Multi-Sport Facility Booking System — customers find and book one-hour sports court
+slots, and the facility operator manages sports, courts, slots and bookings.
+
+## Screenshots
+
+(wireframes in `docs/wireframes/`; live screenshots will be added at M5)
+
+## Architecture
+
+Vue 3 SPA (frontend/) -> JSON Server mock API (:3000) -> PostgreSQL (M2+).
+At M1 the API is `json-server` reading `frontend/db.json`; M2 replaces it with
+NestJS talking to PostgreSQL.
+
+## Run it locally
+
+Two terminals:
+
+```bash
+# terminal 1 — mock API on :3000
+cd frontend
+npm run api
+
+# terminal 2 — dev server on :5173
+cd frontend
+npm run dev

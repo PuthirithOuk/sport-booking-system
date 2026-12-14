@@ -4,7 +4,6 @@ import { computed, ref } from 'vue'
 import type { Booking } from '@/types'
 import { bookingsApi } from '@/api/bookings'
 import { slotsApi } from '@/api/slots'
-import { useCourtsStore } from './courts'
 
 export const useBookingsStore = defineStore('bookings', () => {
   const bookings = ref<Booking[]>([])

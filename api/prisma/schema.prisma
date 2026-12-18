@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CUSTOMER
+  STAFF
+}
+
+enum SlotStatus {
+  AVAILABLE
+  BOOKED
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         Role      @default(CUSTOMER)
+  bookings     Booking[]
+  createdAt    DateTime  @default(now())
+}
+
+model Sport {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  description String?
+  courts      Court[]
+}
+
+model Court {
+  id           Int         @id @default(autoincrement())
+  sportId      Int
+  sport        Sport       @relation(fields: [sportId], references: [id], onDelete: Restrict)
+  name         String
+  pricePerSlot Float
+  isActive     Boolean     @default(true)
+  slots        CourtSlot[]
+
+  @@index([sportId])
+}
+
+model CourtSlot {
+  id       Int        @id @default(autoincrement())
+  courtId  Int
+  court    Court      @relation(fields: [courtId], references: [id], onDelete: Restrict)
+  startAt  DateTime
+  endAt    DateTime
+  status   SlotStatus @default(AVAILABLE)
+  bookings Booking[]
+
+  @@unique([courtId, startAt])
+  @@index([courtId])
+}
+
+model Booking {
+  id          Int           @id @default(autoincrement())
+  userId      Int
+  user        User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  courtSlotId Int
+  courtSlot   CourtSlot     @relation(fields: [courtSlotId], references: [id], onDelete: Restrict)
+  status      BookingStatus @default(CONFIRMED)
+  createdAt   DateTime      @default(now())
+
+  @@index([userId])
+  @@index([courtSlotId])
+}

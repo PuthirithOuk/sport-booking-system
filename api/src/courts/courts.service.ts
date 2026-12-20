@@ -35,6 +35,19 @@ export class CourtsService {
     return court
   }
 
+  async slotsForCourt(courtId: number, date: string) {
+    const court = await this.prisma.court.findUnique({ where: { id: courtId } })
+    if (!court) throw new NotFoundException(`Court ${courtId} not found`)
+
+    const dayStart = new Date(`${date}T00:00:00+07:00`)
+    const dayEnd = new Date(`${date}T23:59:59.999+07:00`)
+
+    return this.prisma.courtSlot.findMany({
+      where: { courtId, startAt: { gte: dayStart, lte: dayEnd } },
+      orderBy: { startAt: 'asc' },
+    })
+  }
+
   async create(dto: CreateCourtDto) {
     const sport = await this.prisma.sport.findUnique({ where: { id: dto.sportId } })
     if (!sport) throw new NotFoundException(`Sport ${dto.sportId} not found`)
@@ -44,7 +57,6 @@ export class CourtsService {
   async update(id: number, dto: UpdateCourtDto) {
     await this.findOne(id)
 
-    // FR-17: cannot deactivate a court with future confirmed bookings
     if (dto.isActive === false) {
       const futureBookings = await this.prisma.booking.count({
         where: {
@@ -67,7 +79,6 @@ export class CourtsService {
   }
 
   async remove(_id: number) {
-    // Contract: courts are never deleted, only deactivated
     throw new ConflictException('Courts cannot be deleted; set isActive to false instead')
   }
 }

@@ -1,7 +1,7 @@
 import 'dotenv/config'
 import { PrismaClient } from '../src/generated/prisma/client'
 import { PrismaPg } from '@prisma/adapter-pg'
-import * as bcrypt from 'bcryptjs'
+import * as argon2 from 'argon2'
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! })
 const prisma = new PrismaClient({ adapter })
@@ -17,14 +17,8 @@ function phnomPenhToUtc(dateStr: string, hour: number): Date {
 
 async function main() {
   // 1. Users
-  const staffHash = await bcrypt.hash(
-    process.env.SEED_STAFF_PASSWORD ?? 'staffpassword123',
-    10,
-  )
-  const customerHash = await bcrypt.hash(
-    process.env.SEED_CUSTOMER_PASSWORD ?? 'customerpassword123',
-    10,
-  )
+const staffHash = await argon2.hash(process.env.SEED_STAFF_PASSWORD ?? 'staffpassword123')
+const customerHash = await argon2.hash(process.env.SEED_CUSTOMER_PASSWORD ?? 'customerpassword123')
 
   const staff = await prisma.user.upsert({
     where: { email: process.env.SEED_STAFF_EMAIL ?? 'staff@example.com' },

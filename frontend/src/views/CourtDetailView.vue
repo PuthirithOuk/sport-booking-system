@@ -5,7 +5,6 @@ import { useCourtsStore } from '@/stores/courts'
 import { useBookingsStore } from '@/stores/bookings'
 import { slotsApi } from '@/api/slots'
 import type { CourtSlot } from '@/types'
-import { NOW } from '@/data/clock'
 
 const route = useRoute()
 const courtsStore = useCourtsStore()
@@ -13,9 +12,6 @@ const bookingsStore = useBookingsStore()
 
 const courtId = computed(() => Number(route.params.id))
 
-// Key fix: if the store hasn't loaded yet (direct URL / refresh),
-// kick off fetchAll here too. App.vue also does it, but if the app
-// mounted straight to /courts/1, this view must not race the store.
 if (courtsStore.status === 'idle') {
   courtsStore.fetchAll()
 }
@@ -25,7 +21,8 @@ const courtsLoading = computed(
   () => courtsStore.status === 'idle' || courtsStore.status === 'loading',
 )
 
-const date = ref('2026-11-05')
+// ← M3: default to a date that exists in the seed (Dec 20, 2026)
+const date = ref('2026-12-20')
 const slots = ref<CourtSlot[]>([])
 const loading = ref(true)
 const error = ref<string | null>(null)
@@ -44,7 +41,8 @@ async function loadSlots() {
 
 watch([courtId, date], () => loadSlots(), { immediate: true })
 
-function isPast(iso: string) { return new Date(iso) <= new Date(NOW) }
+// ← M3: use the real clock (seed dates are future)
+function isPast(iso: string) { return new Date(iso) <= new Date() }
 function canBook(s: CourtSlot) { return s.status === 'AVAILABLE' && !isPast(s.startAt) }
 
 async function onBook(slot: CourtSlot) {

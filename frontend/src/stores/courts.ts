@@ -13,16 +13,18 @@ export const useCourtsStore = defineStore('courts', () => {
   const status = ref<Status>('idle')
   const error = ref<string | null>(null)
 
-  // computed: find a court by id
   const byId = computed(() => (id: number) => courts.value.find(c => c.id === id))
 
   async function fetchAll() {
     status.value = 'loading'
     error.value = null
     try {
-      const [c, s] = await Promise.all([courtsApi.list(), sportsApi.list()])
-      courts.value = c
-      sports.value = s
+      const [courtsPage, sportsList] = await Promise.all([
+        courtsApi.list(),
+        sportsApi.list(),
+      ])
+      courts.value = courtsPage.items
+      sports.value = sportsList
       status.value = 'success'
     } catch (e) {
       error.value = e instanceof Error ? e.message : 'Failed to load courts'

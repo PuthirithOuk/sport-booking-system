@@ -77,4 +77,14 @@ export class BookingsService {
     ])
     return { statusCode: 204 }
   }
+  
+  async findAll() {
+  return this.prisma.booking.findMany({
+    orderBy: { createdAt: 'desc' },
+    include: {
+      user: { select: { id: true, name: true, email: true } },
+      courtSlot: { include: { court: { include: { sport: true } } } },
+    },
+  })
+}
 }

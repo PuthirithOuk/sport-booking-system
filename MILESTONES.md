@@ -23,3 +23,9 @@
 **Sport → Court is 1-N.** A court belongs to exactly one sport; a sport has many courts. An N-N would need a join table and allow "both badminton and futsal" — doesn't match the domain. The 1-N `sportId` FK is simpler.
 
 **CourtSlot → Booking is 1-N for history, with a partial unique index for safety.** Cancelled bookings are kept (`status = CANCELLED`) so a slot can have many historical rows, but at most one `CONFIRMED` at a time. A plain unique constraint would block rebooking after cancel, so we use `CREATE UNIQUE INDEX one_active_booking_per_slot ON "Booking" ("courtSlotId") WHERE status = 'CONFIRMED'`.
+
+## M3 — Integrated app
+
+### Explain: Where is the token stored in the browser, and what attack does that choice protect against or expose?
+
+The JWT is stored in **`localStorage`** under the key `sportbooking.token` (with the user under `sportbooking.user`). Because `localStorage` is **not automatically sent with cross-site requests**, this protects against **CSRF** — a malicious site cannot make the browser send the token with a form/fetch. However, **any script running on the page (XSS)** can read `localStorage` and steal the token, then replay it until it expires (7 days). An **httpOnly cookie** would prevent JS from reading the token (protecting against XSS token theft) but would be sent automatically on requests, requiring CSRF protection (SameSite=Strict or CSRF tokens). For a small course project, localStorage is a reasonable simplicity trade-off; production apps lean toward httpOnly + CSRF protection.
